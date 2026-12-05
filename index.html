@@ -91,9 +91,16 @@ h1{font-size:2.4rem;color:#fff;direction:ltr}
 #mine a{color:#fff;text-decoration:none;padding:10px;border-radius:16px;border:1px solid #2f7dff66}
 .link{display:flex;gap:6px}.card .link input{direction:ltr;min-width:0}
 .stack{display:grid;gap:12px}.back{color:#9cc4ff;font-size:.85rem}
+.i{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.tile b .i{width:2.4rem;height:2.4rem;padding:7px;background:#1677ff;border-radius:50%;color:#fff}
+#ping{width:max-content;max-width:95%;margin:0 auto;padding:4px 14px;border-radius:99px;background:#ffffff14;font-size:.85rem}
+.good{color:#4ade80}.mid{color:#facc15}.bad{color:#ff6b7a}
+.row small{font-size:.75rem}
+.ghost{padding:10px;margin:8px 0 14px}
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0112 0M16 5a3.5 3.5 0 010 7M18 15a6 6 0 013 5"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M12 3v9M7 6a8 8 0 1010 0"/></symbol><symbol id="i-micoff" viewBox="0 0 24 24"><path d="M9 9v2a3 3 0 005 2M15 9V6a3 3 0 00-6-1M5 11a7 7 0 0011 6M12 18v3M4 3l16 18"/></symbol><symbol id="i-camoff" viewBox="0 0 24 24"><path d="M3 8v7a3 3 0 003 3h8M9 6h3a3 3 0 013 3v2l6-4v10M4 3l16 18"/></symbol><symbol id="i-chatoff" viewBox="0 0 24 24"><path d="M4 8v8h1v4l5-4h5M9 5h11v10M4 3l16 18"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol><symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21h8M12 17v4M9 11l3-3 3 3M12 8v6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol><symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0114-4l2 2M20 3v5h-5M20 14a8 8 0 01-14 4l-2-2M4 21v-5h5"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 013 0v5-7a1.5 1.5 0 013 0v7-5a1.5 1.5 0 013 0v9a6 6 0 01-11 3l-3-5c0-2 2-2 3 0z"/></symbol><symbol id="i-like" viewBox="0 0 24 24"><path d="M7 11v10H3V11zM7 11l4-8c2 0 3 1 3 3l-1 4h6c1 0 2 1 2 2l-2 7c0 1-1 2-2 2H7"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-kick" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 3h6v3H9zM8 13l3 3 5-6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M4 18a16 16 0 0116 0M8 14a9 9 0 018 0M12 20h.01M12 3v6M9 6l3 3 3-3"/></symbol></svg>
 <div id="splash">
   <h2>به نام پروردگار</h2>
   <div class="orb"><i></i><i></i><img src="logo.png" alt=""></div>
@@ -107,7 +114,7 @@ h1{font-size:2.4rem;color:#fff;direction:ltr}
     <p id="sub">کلاس آنلاین خودت را بساز</p>
     <div id="make" class="stack">
       <label>نام کلاس<input id="title" placeholder="مثلاً ریاضی هفتم" maxlength="40"></label>
-      <button id="create" class="primary">➕ ساخت کلاس</button>
+      <button id="create" class="primary">ساخت کلاس</button>
       <div id="mine"></div>
     </div>
     <div id="enter" class="stack" hidden>
@@ -116,13 +123,14 @@ h1{font-size:2.4rem;color:#fff;direction:ltr}
         <label>لینک دانش‌آموزان<span class="link"><input id="sLink" readonly><button data-copy="sLink">کپی</button></span></label>
         <label>لینک مدیر (محرمانه، به کسی نده)<span class="link"><input id="aLink" readonly><button data-copy="aLink">کپی</button></span></label>
       </div>
-      <button id="join" class="primary">ورود به کلاس ←</button>
+      <button id="join" class="primary">ورود به کلاس</button>
       <a href="./" class="back">ساخت کلاس دیگر</a>
     </div>
   </div>
 </section>
 <section id="call" hidden>
   <p id="status">در حال اتصال…</p>
+  <p id="ping">پینگ: در حال سنجش</p>
   <div id="grid"></div>
   <aside id="chat" hidden>
     <div id="msgs"></div>
@@ -132,38 +140,65 @@ h1{font-size:2.4rem;color:#fff;direction:ltr}
     <div id="admin" hidden>
       <h3>مدیریت کلاس</h3>
       <div class="tiles">
-        <button data-rule="micLock"><em>🔇</em>قفل میکروفون‌ها</button>
-        <button data-rule="chatLock"><em>🚫</em>قفل چت</button>
-        <button data-rule="classLock"><em>🔒</em>قفل ورود</button>
-        <button data-rule="screenOk"><em>🖥️</em>اجازه اشتراک صفحه</button>
-        <button id="copyStudent"><em>🔗</em>کپی لینک دانش‌آموز</button>
+        <button data-rule="micLock"><em><svg class="i" aria-hidden="true"><use href="#i-micoff"/></svg></em>قفل میکروفون‌ها</button>
+        <button data-rule="chatLock"><em><svg class="i" aria-hidden="true"><use href="#i-chatoff"/></svg></em>قفل چت</button>
+        <button data-rule="classLock"><em><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></em>قفل ورود</button>
+        <button data-rule="screenOk"><em><svg class="i" aria-hidden="true"><use href="#i-screen"/></svg></em>اجازه اشتراک صفحه</button>
+        <button id="copyStudent"><em><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></em>کپی لینک دانش‌آموز</button>
       </div>
+    </div>
+    <div id="attBox" hidden>
+      <h3>حضور و غیاب امروز</h3>
+      <div id="att"></div>
+      <button id="csv" class="ghost"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg> دریافت فایل اکسل (CSV)</button>
     </div>
     <h3>حاضران</h3>
     <div id="list"></div>
   </aside>
   <aside id="more" class="sheet" hidden>
     <div class="tiles">
-      <button id="screen"><em>🖥️</em>اشتراک صفحه</button>
-      <button id="flip"><em>🔄</em>چرخش دوربین</button>
-      <button id="hand"><em>✋</em>اجازه می‌خواهم</button>
-      <button id="like"><em>👍</em>پسندیدم</button>
-      <button id="full"><em>⛶</em>تمام‌صفحه</button>
-      <button id="invite"><em>🔗</em>لینک دعوت</button>
+      <button id="screen"><em><svg class="i" aria-hidden="true"><use href="#i-screen"/></svg></em>اشتراک صفحه</button>
+      <button id="flip"><em><svg class="i" aria-hidden="true"><use href="#i-flip"/></svg></em>چرخش دوربین</button>
+      <button id="hand"><em><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg></em>اجازه می‌خواهم</button>
+      <button id="like"><em><svg class="i" aria-hidden="true"><use href="#i-like"/></svg></em>پسندیدم</button>
+      <button id="saver"><em><svg class="i" aria-hidden="true"><use href="#i-save"/></svg></em>کم‌مصرف</button>
+      <button id="full"><em><svg class="i" aria-hidden="true"><use href="#i-full"/></svg></em>تمام‌صفحه</button>
+      <button id="invite"><em><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></em>لینک دعوت</button>
     </div>
   </aside>
   <nav id="bar">
-    <button id="mic"><em>🎤</em>صدا</button>
-    <button id="cam"><em>📷</em>تصویر</button>
-    <button id="chatBtn"><em>💬</em><span id="chatText">چت</span></button>
-    <button id="peopleBtn"><em>👥</em>کاربران</button>
-    <button id="moreBtn"><em>⋯</em>بیشتر</button>
-    <button id="leave"><em>⏻</em>خروج</button>
+    <button id="mic"><em><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></em>صدا</button>
+    <button id="cam"><em><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg></em>تصویر</button>
+    <button id="chatBtn"><em><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></em><span id="chatText">چت</span></button>
+    <button id="peopleBtn"><em><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></em>کاربران</button>
+    <button id="moreBtn"><em><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></em>بیشتر</button>
+    <button id="leave"><em><svg class="i" aria-hidden="true"><use href="#i-exit"/></svg></em>خروج</button>
   </nav>
 </section>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+/* ---------- تنظیم اتصال ---------- */
+// اگر سرور TURN خودتان را دارید در این فهرست اضافه کنید:
+// { urls: 'turns:turn.example.com:443?transport=tcp', username: '...', credential: '...' }
+const MY_TURN = [];
+const ICE = [
+  { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
+  { urls: 'stun:stun.cloudflare.com:3478' },
+  { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
+  ...MY_TURN
+];
+const OPTIONS = { config: { iceServers: ICE, iceCandidatePoolSize: 4 } };
+
+/* ---------- حافظه همین دستگاه ---------- */
+const memory = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (e) { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+};
+const uid = memory.get('uid') || Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join('');
+memory.set('uid', uid);
 setTimeout(() => $('splash').classList.add('done'), 3200);
 
 const query = new URLSearchParams(location.search);
@@ -210,17 +245,18 @@ if (classId) {
 } else {
   store.get().forEach(c => {
     const a = document.createElement('a');
-    a.href = c.url; a.textContent = '📚 ' + c.name;
+    a.href = c.url; a.textContent = c.name;
     $('mine').append(a);
   });
 }
+$('name').value = memory.get('name', '');
 window.addEventListener('hashchange', () => location.reload());
 
 async function copy(text) {
-  try { await navigator.clipboard.writeText(text); status('لینک کپی شد ✓'); }
+  try { await navigator.clipboard.writeText(text); status('لینک کپی شد'); }
   catch (e) { prompt('این لینک را کپی کنید:', text); }
 }
-document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { await copy($(b.dataset.copy).value); b.textContent = '✓'; });
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { await copy($(b.dataset.copy).value); b.textContent = 'کپی شد'; });
 
 /* ---------- وضعیت کلاس ---------- */
 let me, hub, local, camTrack, screenTrack, myName, signKey, pubRaw;
@@ -280,9 +316,17 @@ function setup(call) {
     badges();
   });
   const gone = () => { if (calls.get(call.peer) === entry) drop(call.peer); };
-  call.on('close', gone);
-  call.on('error', gone);
-  call.peerConnection?.addEventListener('connectionstatechange', () => { if (call.peerConnection.connectionState === 'failed') gone(); });
+  const again = () => { if (calls.get(call.peer) !== entry) return; gone(); setTimeout(() => !ended && sync(), 2500); };
+  call.on('close', again);
+  call.on('error', again);
+  let lost;
+  call.peerConnection?.addEventListener('connectionstatechange', () => {
+    const state = call.peerConnection.connectionState;
+    clearTimeout(lost);
+    if (state === 'failed') again();
+    if (state === 'disconnected') lost = setTimeout(again, 7000);
+    if (state === 'connected') limit(call);
+  });
   if (screenTrack) replaceVideo(call, screenTrack);
 }
 function answer(call) { call.answer(local); setup(call); }
@@ -301,20 +345,20 @@ function sync() {
   renderPeople();
 }
 function badges() {
-  calls.forEach((e, id) => badge(e.tile, person(id)?.hand ? '✋' : ''));
-  badge($('grid').firstElementChild, handUp ? '✋' : '');
+  calls.forEach((e, id) => badge(e.tile, person(id)?.hand ? 'hand' : ''));
+  badge($('grid').firstElementChild, handUp ? 'hand' : '');
 }
-const badge = (tile, icon) => { if (tile) tile.querySelector('b').textContent = icon; };
+const badge = (tile, name) => { if (tile) tile.querySelector('b').innerHTML = name ? icon(name) : ''; };
 function flash(id) {
   const tile = id === me.id ? $('grid').firstElementChild : calls.get(id)?.tile;
-  badge(tile, '👍');
+  badge(tile, 'like');
   setTimeout(badges, 2000);
 }
 
 /* ---------- مدیر ---------- */
 function publish() {
   roster = [{ id: me.id, name: myName + ' (مدیر)', hand: handUp },
-    ...[...students].map(([id, s]) => ({ id, name: s.name, hand: s.hand }))];
+    ...[...students].map(([id, s]) => ({ id, name: s.name, hand: s.hand, ping: s.ping }))];
   students.forEach(s => s.conn.send({ t: 'state', roster, rules }));
   sync();
 }
@@ -333,11 +377,16 @@ function accept(conn) {
       if (rules.classLock) { conn.send({ t: 'bye', why: 'ورود به کلاس قفل است.' }); return; }
       const sig = await crypto.subtle.sign(SIGN, signKey, bytes(String(d.nonce) + id));
       conn.send({ t: 'auth', pub: b64(pubRaw), sig: b64(sig) });
-      students.set(id, { conn, name: String(d.name).slice(0, 30), hand: false });
+      const device = String(d.uid || id).slice(0, 40);
+      students.forEach((old, oldId) => { if (old.uid === device) { students.delete(oldId); old.conn.close(); } });
+      students.set(id, { conn, uid: device, name: String(d.name).slice(0, 30), hand: false, ping: null, seen: Date.now() });
+      attend(students.get(id), true);
       return publish();
     }
     const s = students.get(id);
     if (!s || s.conn !== conn) return;
+    s.seen = Date.now();
+    if (d.t === 'ping') { s.ping = Number.isFinite(d.last) ? Math.round(d.last) : null; return conn.send({ t: 'pong', at: d.at }); }
     if (d.t === 'hand') { s.hand = !!d.up; publish(); }
     if (d.t === 'msg' || d.t === 'like') relay(id, d);
   });
@@ -358,11 +407,18 @@ function renderPeople() {
     const row = document.createElement('div');
     row.className = 'row';
     const name = document.createElement('span');
-    name.textContent = (p.hand ? '✋ ' : '') + p.name;
+    name.textContent = p.name;
+    if (p.hand) name.insertAdjacentHTML('afterbegin', icon('hand') + ' ');
     row.append(name);
-    if (isAdmin && p.id !== me.id) [['mute', '🔇', 'بستن صدا'], ['camoff', '📷', 'بستن تصویر'], ['kick', '❌', 'اخراج']].forEach(([cmd, icon, label]) => {
+    if (p.ping != null) {
+      const ms = document.createElement('small');
+      const [word, tone] = grade(p.ping);
+      ms.className = tone; ms.textContent = `${p.ping}ms ${word}`;
+      row.append(ms);
+    }
+    if (isAdmin && p.id !== me.id) [['mute', 'micoff', 'بستن صدا'], ['camoff', 'camoff', 'بستن تصویر'], ['kick', 'kick', 'اخراج']].forEach(([cmd, symbol, label]) => {
       const b = document.createElement('button');
-      b.textContent = icon; b.title = label; b.setAttribute('aria-label', label);
+      b.innerHTML = icon(symbol); b.title = label; b.setAttribute('aria-label', label);
       b.onclick = () => (cmd !== 'kick' || confirm('اخراج شود؟')) && command(p.id, cmd);
       row.append(b);
     });
@@ -393,7 +449,7 @@ function connectHub() {
   const nonce = b64(crypto.getRandomValues(new Uint8Array(16)));
   let trusted = false, queue = Promise.resolve();
   const timeout = setTimeout(() => { if (hub === conn && !trusted) retry(); }, 8000);
-  conn.on('open', () => conn.send({ t: 'hello', name: myName, nonce }));
+  conn.on('open', () => conn.send({ t: 'hello', name: myName, uid, nonce }));
   const handle = async d => {
     if (hub !== conn || ended) return;
     if (d.t === 'bye') return finish(d.why);
@@ -403,16 +459,19 @@ function connectHub() {
       trusted = await idFor(pub) === classId && await crypto.subtle.verify(SIGN, key, unb64(d.sig), bytes(nonce + me.id));
       if (!trusted) return finish('هویت مدیر کلاس تأیید نشد.');
       clearTimeout(timeout);
+      heard = Date.now(); rtt = null;
       return;
     }
     if (!trusted) return;
+    heard = Date.now();
+    if (d.t === 'pong') { rtt = Math.round(performance.now() - d.at); return showPing(rtt); }
     if (d.t === 'state') { roster = d.roster; rules = d.rules; applyRules(); sync(); }
     else if (d.t === 'mute') { setTrack('mic', local.getAudioTracks()[0], false); status('مدیر صدای شما را بست'); }
     else if (d.t === 'camoff') { setTrack('cam', camTrack, false); if (screenTrack) stopScreen(); status('مدیر تصویر شما را بست'); }
     else receive(d);
   };
   conn.on('data', d => queue = queue.then(() => handle(d)).catch(() => {}));
-  conn.on('close', () => { if (hub === conn && !ended) { roster = []; [...calls.keys()].forEach(drop); retry(); } });
+  conn.on('close', () => { if (hub === conn && !ended) { roster = []; rtt = null; [...calls.keys()].forEach(drop); showPing(null); retry(); } });
 }
 function applyRules() {
   if (rules.micLock) setTrack('mic', local.getAudioTracks()[0], false);
@@ -438,6 +497,7 @@ $('join').onclick = async () => {
   myName = $('name').value.trim() || (isAdmin ? 'معلم' : '');
   if (!myName) return alert('اسم خود را بنویسید.');
   $('join').disabled = true;
+  memory.set('name', myName);
   if (isAdmin) {
     try {
       const [d, x, y] = secret.split('.');
@@ -455,9 +515,9 @@ $('join').onclick = async () => {
   start();
 };
 function start() {
-  me = isAdmin ? new Peer(classId) : new Peer();
+  me = isAdmin ? new Peer(classId, OPTIONS) : new Peer(undefined, OPTIONS);
   let opened = false;
-  me.on('open', () => { if (opened) return; opened = true; isAdmin ? publish() : connectHub(); });
+  me.on('open', () => { if (opened) return; opened = true; if (isAdmin) { $('attBox').hidden = false; publish(); renderAttendance(); } else connectHub(); });
   if (isAdmin) me.on('connection', accept);
   me.on('call', call => person(call.peer) ? answer(call) : waiting.set(call.peer, call));
   me.on('disconnected', () => setTimeout(() => !me.destroyed && me.reconnect(), 2000));
@@ -467,6 +527,98 @@ function start() {
     status('خطای اتصال: ' + e.type);
   });
 }
+
+/* ---------- پینگ و کیفیت ---------- */
+let rtt = null, heard = 0, saver = memory.get('saver', false), weak = false;
+const grade = ms => ms < 150 ? ['خوب', 'good'] : ms < 350 ? ['متوسط', 'mid'] : ['ضعیف', 'bad'];
+function showPing(ms, label = 'پینگ') {
+  const [word, tone] = ms == null ? ['در حال سنجش', ''] : grade(ms);
+  $('ping').className = tone;
+  $('ping').textContent = ms == null ? `${label}: ${word}` : `${label}: ${ms}ms — ${word}`;
+  const now = ms != null && ms >= 350;
+  if (now !== weak) { weak = now; calls.forEach(e => limit(e.call)); }
+}
+async function limit(call) {
+  const sender = call.peerConnection?.getSenders().find(s => s.track?.kind === 'video');
+  if (!sender) return;
+  try {
+    const params = sender.getParameters();
+    if (!params.encodings?.length) return;
+    const low = saver || weak;
+    params.encodings[0].maxBitrate = low ? 120000 : 500000;
+    params.encodings[0].scaleResolutionDownBy = low && !screenTrack ? 2 : 1;
+    await sender.setParameters(params);
+  } catch (e) {}
+}
+$('saver').classList.toggle('primary', saver);
+$('saver').onclick = () => {
+  saver = !saver;
+  memory.set('saver', saver);
+  $('saver').classList.toggle('primary', saver);
+  calls.forEach(e => limit(e.call));
+};
+setInterval(() => {
+  if (ended || !me) return;
+  if (!isAdmin) {
+    if (!hub?.open || !person(me.id)) return;
+    if (Date.now() - heard > 20000) { roster = []; [...calls.keys()].forEach(drop); showPing(null); return connectHub(); }
+    return hub.send({ t: 'ping', at: performance.now(), last: rtt });
+  }
+  if (me.disconnected) return;
+  students.forEach((s, id) => {
+    if (Date.now() - s.seen > 40000) { students.delete(id); s.conn.close(); }
+    else attend(s);
+  });
+  publish();
+  renderAttendance();
+  const list = [...students.values()].map(s => s.ping).filter(v => v != null);
+  if (list.length) showPing(Math.round(list.reduce((a, b) => a + b) / list.length), 'میانگین پینگ دانش‌آموزان');
+  else showPing(null);
+}, 4000);
+
+/* ---------- حضور و غیاب (روی دستگاه مدیر) ---------- */
+const today = () => new Date().toLocaleDateString('en-CA');
+const bookKey = 'book:' + classId;
+let book = memory.get(bookKey, { names: {}, days: {} });
+const clock = t => new Date(t).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+function attend(s, joined) {
+  const day = book.days[today()] ||= {};
+  const now = Date.now();
+  const r = day[s.uid] ||= { first: now, last: now, ms: 0, joins: 0 };
+  if (joined) r.joins++;
+  else r.ms += Math.min(Math.max(now - r.last, 0), 45000);
+  r.last = now;
+  book.names[s.uid] = s.name;
+  memory.set(bookKey, book);
+}
+function rows() {
+  const day = book.days[today()] || {};
+  return Object.entries(book.names).map(([id, name]) => ({ name, r: day[id], online: [...students.values()].some(s => s.uid === id) }));
+}
+function renderAttendance() {
+  $('att').textContent = '';
+  rows().forEach(({ name, r, online }) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const who = document.createElement('span');
+    who.textContent = name;
+    const info = document.createElement('small');
+    info.className = online ? 'good' : r ? 'mid' : 'bad';
+    info.textContent = r ? `${online ? 'حاضر' : 'خارج شد'} · ورود ${clock(r.first)} · ${Math.round(r.ms / 60000)} دقیقه` : 'غایب';
+    row.append(who, info);
+    $('att').append(row);
+  });
+  if (!$('att').children.length) $('att').textContent = 'هنوز دانش‌آموزی وارد نشده است.';
+}
+$('csv').onclick = () => {
+  const cell = v => '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+  const table = [['نام', 'تاریخ', 'وضعیت', 'اولین ورود', 'آخرین حضور', 'دقیقه', 'دفعات ورود'],
+    ...rows().map(({ name, r }) => [name, new Date().toLocaleDateString('fa-IR'), r ? 'حاضر' : 'غایب', r ? clock(r.first) : '', r ? clock(r.last) : '', r ? Math.round(r.ms / 60000) : 0, r ? r.joins : 0])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + table.map(l => l.map(cell).join(',')).join('\n')], { type: 'text/csv' }));
+  a.download = `attendance-${today()}.csv`;
+  a.click();
+};
 
 /* ---------- چت و دکمه‌ها ---------- */
 function say(data) { isAdmin ? relay(me.id, data) : hub?.open && hub.send(data); }
