@@ -181,6 +181,7 @@ input:focus{border-color:var(--ac);box-shadow:0 0 0 4px #2f7bff40}
 @media(min-width:900px){#grid{padding-inline-end:340px}#chat{max-width:320px;top:10px;bottom:96px;height:auto}}
 @media(max-width:600px){#bar{gap:6px;padding:8px}#bar button{padding:8px 10px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0112 0M16 5a3.5 3.5 0 010 7M18 15a6 6 0 013 5"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M12 3v9M7 6a8 8 0 1010 0"/></symbol><symbol id="i-micoff" viewBox="0 0 24 24"><path d="M9 9v2a3 3 0 005 2M15 9V6a3 3 0 00-6-1M5 11a7 7 0 0011 6M12 18v3M4 3l16 18"/></symbol><symbol id="i-camoff" viewBox="0 0 24 24"><path d="M3 8v7a3 3 0 003 3h8M9 6h3a3 3 0 013 3v2l6-4v10M4 3l16 18"/></symbol><symbol id="i-chatoff" viewBox="0 0 24 24"><path d="M4 8v8h1v4l5-4h5M9 5h11v10M4 3l16 18"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol><symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21h8M12 17v4M9 11l3-3 3 3M12 8v6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol><symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0114-4l2 2M20 3v5h-5M20 14a8 8 0 01-14 4l-2-2M4 21v-5h5"/></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 013 0v5-7a1.5 1.5 0 013 0v7-5a1.5 1.5 0 013 0v9a6 6 0 01-11 3l-3-5c0-2 2-2 3 0z"/></symbol><symbol id="i-like" viewBox="0 0 24 24"><path d="M7 11v10H3V11zM7 11l4-8c2 0 3 1 3 3l-1 4h6c1 0 2 1 2 2l-2 7c0 1-1 2-2 2H7"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-kick" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 3h6v3H9zM8 13l3 3 5-6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M4 18a16 16 0 0116 0M8 14a9 9 0 018 0M12 20h.01M12 3v6M9 6l3 3 3-3"/></symbol></svg>
@@ -206,7 +207,9 @@ input:focus{border-color:var(--ac);box-shadow:0 0 0 4px #2f7bff40}
     </div>
     <div id="enter" class="stack" hidden>
       <label>کلید لایسنس<input id="lic" dir="ltr" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off"></label>
-      <div id="usrBox" class="stack"><label>نام کاربری<input id="usr" dir="ltr" autocomplete="username"></label><label>رمز اختصاصی<input id="pwd" type="password" autocomplete="current-password"></label></div>
+      <button id="scan" type="button">📷 اسکن QR لایسنس</button>
+      <label>لیست دانش‌آموزان (هر خط: نام، رمز) — خالی = ورود آزاد<textarea id="list" rows="4" dir="auto" style="width:100%;border-radius:16px;padding:10px;background:transparent;color:inherit;border:1px solid #ffffff1f;font:inherit"></textarea><input id="csv" type="file" accept=".csv,.txt"></label>
+      <label>رمز شما<input id="pwd" type="password" autocomplete="current-password"></label>
       <label>اسم شما<input id="name" placeholder="نام و نام خانوادگی" maxlength="30"></label>
       <div id="links" class="stack" hidden>
         <label>لینک دانش‌آموزان<span class="link"><input id="sLink" readonly><button data-copy="sLink">کپی</button></span></label>
@@ -280,7 +283,16 @@ const MY_TURN = [];
 const API = 'https://myclaas.ugvvvv.workers.dev';
 let authTok = '', licKey = '';
 const post = (p, b) => fetch(API + p, { method: 'POST', body: JSON.stringify(b) }).then(r => r.json()).catch(() => ({}));
-async function verifyTok(t) { return !!(await post('/api/verify', { token: t, key: licKey })).ok; }
+let classOpen = false;
+{ const sp = new URLSearchParams(location.search), sc = sp.get('s');
+  if (sc && !sp.get('class')) {
+    document.documentElement.style.visibility = 'hidden';
+    post('/api/class/resolve', { s: sc }).then(r => {
+      if (r.classId) location.replace(location.pathname + '?class=' + r.classId + '&t=' + encodeURIComponent(r.title || ''));
+      else { document.documentElement.style.visibility = ''; alert('لینک کلاس معتبر نیست.'); }
+    });
+  } }
+async function verifyTok(t) { return !!(await post('/api/verify', { token: t, classId })).ok; }
 const ICE = [
   { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
   { urls: 'stun:stun.cloudflare.com:3478' },
@@ -515,7 +527,7 @@ function accept(conn) {
       conn.send({ t: 'auth', pub: b64(pubRaw), sig: b64(sig) });
       const device = String(d.uid || id).slice(0, 40);
       students.forEach((old, oldId) => { if (old.uid === device) { students.delete(oldId); old.conn.close(); } });
-      students.set(id, { conn, uid: device, name: String(d.name).slice(0, 30), hand: false, ping: null, seen: Date.now() });
+      students.set(id, { conn, uid: device, name: String(d.name).slice(0, 30), hand: false, ping: null, seen: Date.now() }); sendExam(id); sendFiles(id);
       attend(students.get(id), true);
       return publish();
     }
@@ -527,6 +539,8 @@ function accept(conn) {
     if (d.t === 'vote' && poll?.open && d.poll === poll.id && Number.isInteger(d.i) && d.i >= 0 && d.i < poll.options.length && !poll.votes.has(s.uid)) {
       poll.votes.set(s.uid, d.i); publish();
     }
+    if (d.t === 'exsub') return exGrade(id, d);
+    if (d.t === 'file') return;
     if (d.t === 'msg' && spam(id, d.text)) return;
     if (d.t === 'loud' && (strikes[id] = (strikes[id] || 0) + 1) >= 3) return kickWhy(id, 'به دلیل صدای بیش‌ازحد بلند از کلاس خارج شدید.');
     if (d.t === 'msg' || d.t === 'like') relay(id, d);
@@ -599,6 +613,8 @@ function connectHub() {
     if (hub !== conn || ended) return;
     if (d.t === 'bye') return finish(d.why);
     if (d.t === 'warn') return status(d.why);
+    if (d.t === 'file') return window.exFile?.(d);
+    if (String(d.t).startsWith('ex')) return window.exStudent?.(d);
     if (d.t === 'auth') {
       const pub = unb64(d.pub);
       const key = await crypto.subtle.importKey('raw', pub, ALG, false, ['verify']);
@@ -636,24 +652,194 @@ function finish(why) {
   status(why);
 }
 
+
+
+/* ================= آزمون ================= */
+{ const st = document.createElement('style'); st.textContent = '.ex{position:fixed;inset:0;z-index:60;overflow:auto;padding:16px;background:#15171c;color:#eef2fb;display:grid;gap:10px;align-content:start;max-width:720px;margin:auto}body:not(.dark) .ex{background:#eef3fb;color:#14213d}.ex textarea,.ex input[type=text],.ex input[type=number],.ex input[type=datetime-local]{width:100%;border-radius:14px;padding:10px;border:1px solid #8884;background:transparent;color:inherit;font:inherit}.ex .qb{border:1px solid #8884;border-radius:18px;padding:12px;display:grid;gap:8px}.ex label.o{display:flex;gap:8px;align-items:center;padding:6px;border-radius:10px;cursor:pointer}#exBtn{position:fixed;top:12px;left:12px;z-index:40}'; document.head.append(st); }
+const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+let exam = null; const exRes = {};
+function exParse(txt) {
+  return txt.split(/\n\s*\n/).map(b => b.split('\n').map(l => l.trim()).filter(Boolean)).filter(l => l.length >= 3).map(l => {
+    const o = l.slice(1).map(x => x.replace(/^\*/, '').trim()); const c = l.slice(1).findIndex(x => x.startsWith('*'));
+    return { q: l[0], o, c };
+  }).filter(q => q.c >= 0);
+}
+function sendExam(id) {
+  const s = students.get(id); if (!s || !exam) return; const now = Date.now();
+  if (now < exam.start) s.conn.send({ t: 'examwait', id: exam.id, title: exam.title, inMs: exam.start - now, dur: exam.dur });
+  else if (now < exam.start + exam.dur + 15000) s.conn.send({ t: 'exam', id: exam.id, title: exam.title, qs: exam.qs.map(q => ({ q: q.q, o: q.o })), left: exam.start + exam.dur - now });
+}
+const exBcast = () => students.forEach((_, id) => sendExam(id));
+function exGrade(id, d) {
+  const s = students.get(id); if (!exam || !s || d.id !== exam.id || !Array.isArray(d.ans)) return;
+  const key = s.uid || id; if (exRes[key] || Date.now() > exam.start + exam.dur + 15000) return;
+  const score = exam.qs.filter((q, i) => d.ans[i] === q.c).length;
+  exRes[key] = { name: s.name, score }; exRender();
+  try { s.conn.send({ t: 'exdone', id: exam.id, score, total: exam.qs.length }); } catch {}
+}
+function exRender() {
+  const box = $('exRes'); if (!box || !exam) return; box.replaceChildren();
+  Object.values(exRes).sort((a, b) => b.score - a.score).forEach(r => box.append(mk('div', '', r.name + ' — ' + r.score + ' از ' + exam.qs.length)));
+}
+if (isAdmin) {
+  setInterval(() => { if (exam && !exam.sent && Date.now() >= exam.start) { exam.sent = true; exBcast(); } }, 1000);
+  const b = mk('button', 'primary', 'آزمون'); b.id = 'exBtn'; document.body.append(b);
+  const p = mk('div', 'ex'); p.hidden = true; document.body.append(p);
+  p.append(mk('h2', '', 'آزمون'), mk('small', '', 'هر سوال یک بلوک است؛ خط اول سوال، بقیه گزینه‌ها، گزینه درست با * شروع شود. بین سوال‌ها یک خط خالی بگذارید.'));
+  const ti = mk('input'); ti.type = 'text'; ti.placeholder = 'عنوان آزمون';
+  const dt = mk('input'); dt.type = 'datetime-local';
+  const du = mk('input'); du.type = 'number'; du.min = 1; du.placeholder = 'مدت کل آزمون (دقیقه)';
+  const ta = mk('textarea'); ta.rows = 10; ta.dir = 'auto'; ta.placeholder = 'پایتخت ایران کجاست؟\n*تهران\nشیراز\nتبریز\n\n۲+۲ چند می‌شود؟\n۳\n*۴\n۵';
+  const go = mk('button', 'primary', 'ذخیره و زمان‌بندی'), csv = mk('button', '', 'خروجی نتایج CSV'), cl = mk('button', '', 'بستن'), res = mk('div', 'qb'); res.id = 'exRes';
+  p.append(ti, dt, du, ta, go, res, csv, cl);
+  b.onclick = () => p.hidden = !p.hidden; cl.onclick = () => p.hidden = true;
+  go.onclick = () => {
+    const qs = exParse(ta.value), start = new Date(dt.value).getTime(), dur = (+du.value) * 60000;
+    if (!qs.length) return alert('حداقل یک سوال کامل با یک گزینه درست (*) لازم است.');
+    if (!start || !dur) return alert('زمان شروع و مدت آزمون را وارد کنید.');
+    Object.keys(exRes).forEach(k => delete exRes[k]);
+    exam = { id: Date.now().toString(36), title: ti.value.trim() || 'آزمون', qs, start, dur, sent: false };
+    exRender(); exBcast(); status('آزمون زمان‌بندی شد: ' + qs.length + ' سوال'); alert('آزمون ثبت شد. دانش‌آموزان در زمان شروع سوال‌ها را می‌بینند.');
+  };
+  csv.onclick = () => {
+    const rows = ['نام,نمره,از'].concat(Object.values(exRes).map(r => '"' + r.name.replace(/"/g, '""') + '",' + r.score + ',' + (exam?.qs.length || 0)));
+    const a = mk('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv' })); a.download = 'exam-results.csv'; a.click();
+  };
+} else {
+  let ov = null, tm = 0, doneId = '';
+  const show = (...n) => { if (!ov) { ov = mk('div', 'ex'); document.body.append(ov); } ov.hidden = false; ov.replaceChildren(...n); };
+  window.exStudent = d => {
+    clearInterval(tm);
+    if (d.t === 'exdone') { doneId = d.id; return show(mk('h2', '', 'پاسخ‌های شما ثبت شد'), mk('p', '', 'نمره: ' + d.score + ' از ' + d.total)); }
+    if (d.id === doneId) return;
+    if (d.t === 'examwait') {
+      const end = Date.now() + d.inMs, c = mk('h1', '', ''); show(mk('h2', '', d.title), mk('p', '', 'آزمون هنوز شروع نشده است. شروع در:'), c);
+      const tick = () => { const m = Math.max(0, end - Date.now()); c.textContent = Math.floor(m / 60000) + ':' + String(Math.floor(m / 1000) % 60).padStart(2, '0'); }; tick(); tm = setInterval(tick, 1000); return;
+    }
+    const end = Date.now() + d.left, c = mk('h2', '', ''), form = mk('div'), sel = d.qs.map(() => -1);
+    d.qs.forEach((q, i) => { const bx = mk('div', 'qb'); bx.append(mk('b', '', (i + 1) + '. ' + q.q)); q.o.forEach((o, j) => { const l = mk('label', 'o'), r = mk('input'); r.type = 'radio'; r.name = 'q' + i; r.onchange = () => sel[i] = j; l.append(r, mk('span', '', o)); bx.append(l); }); form.append(bx); });
+    const sb = mk('button', 'primary', 'ثبت پاسخ‌ها'); let sent = false;
+    const send = () => { if (sent) return; sent = true; clearInterval(tm); hub?.open && hub.send({ t: 'exsub', id: d.id, ans: sel }); sb.disabled = true; sb.textContent = 'ارسال شد...'; };
+    sb.onclick = () => confirm('پاسخ‌ها ثبت شود؟') && send();
+    show(mk('h2', '', d.title), c, form, sb);
+    const tick = () => { const m = Math.max(0, end - Date.now()); c.textContent = 'زمان باقی‌مانده: ' + Math.floor(m / 60000) + ':' + String(Math.floor(m / 1000) % 60).padStart(2, '0'); if (!m) send(); }; tick(); tm = setInterval(tick, 1000);
+  };
+}
+
+
+/* ============ فایل‌ها و داشبورد ============ */
+{ const st = document.createElement('style'); st.textContent = '.fp{position:fixed;z-index:45;inset:0;overflow:auto;padding:14px;background:#15171c;color:#eef2fb;display:grid;gap:8px;align-content:start}body:not(.dark) .fp{background:#eef3fb;color:#14213d}@media(min-width:900px){.fp{inset:60px 12px 96px auto;width:280px;border-radius:24px;border:1px solid #8884;box-shadow:0 10px 30px #0005}body.fo #grid{padding-inline-start:300px}}.fp a,.fp .fr{display:flex;justify-content:space-between;gap:8px;padding:10px;border:1px solid #8884;border-radius:14px;color:inherit;text-decoration:none;word-break:break-all}.tl{position:fixed;top:12px;left:12px;z-index:46;display:flex;gap:6px}#exBtn{position:static!important}.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sc div{border:1px solid #8884;border-radius:18px;padding:10px;text-align:center}.sc b{display:block;font-size:1.5rem;color:#5b9bff}'; document.head.append(st); }
+const MAXF = 5 * 1024 * 1024; const files = [];
+const fp = mk('div', 'fp'); fp.hidden = true; document.body.append(fp);
+const fHead = mk('h3', '', 'فایل‌های کلاس'), fList = mk('div'); fList.style.display = 'grid'; fList.style.gap = '8px';
+const fClose = mk('button', '', 'بستن'); fClose.onclick = () => { fp.hidden = true; document.body.classList.remove('fo'); };
+function fRender() {
+  fList.replaceChildren(); if (!files.length) fList.append(mk('small', '', 'هنوز فایلی نیست.'));
+  files.forEach(f => { const a = mk('a', '', ''); a.href = f.url; a.download = f.name; a.append(mk('span', '', f.name), mk('span', '', '⬇')); fList.append(a); });
+}
+fp.append(fHead, fList);
+if (isAdmin) {
+  const inp = mk('input'); inp.type = 'file'; inp.multiple = true; inp.style.display = 'none';
+  const add = mk('button', 'primary', 'افزودن فایل (حداکثر ۵ مگابایت)'); add.onclick = () => inp.click();
+  inp.onchange = async () => {
+    for (const f of inp.files) {
+      if (f.size > MAXF) { alert(f.name + ' بزرگ‌تر از ۵ مگابایت است.'); continue; }
+      if (files.length >= 10) { alert('حداکثر ۱۰ فایل.'); break; }
+      const buf = await f.arrayBuffer(), name = f.name.slice(0, 80), type = f.type || 'application/octet-stream';
+      files.push({ name, type, buf, url: URL.createObjectURL(new Blob([buf], { type })) });
+      students.forEach(x => { try { x.conn.send({ t: 'file', name, type, buf }); } catch {} });
+    }
+    inp.value = ''; fRender();
+  };
+  fp.append(add, inp);
+}
+fp.append(fClose); fRender();
+const fb = mk('button', '', 'فایل‌ها');
+fb.onclick = () => { fp.hidden = !fp.hidden; document.body.classList.toggle('fo', !fp.hidden); };
+window.exFile = d => { if (files.some(f => f.name === d.name)) return; files.push({ name: d.name, type: d.type, url: URL.createObjectURL(new Blob([d.buf], { type: d.type })) }); fRender(); status('فایل جدید: ' + d.name); };
+function sendFiles(id) { const s = students.get(id); files.forEach(f => { try { s.conn.send({ t: 'file', name: f.name, type: f.type, buf: f.buf }); } catch {} }); }
+const tools = mk('div', 'tl'); document.body.append(tools);
+if (isAdmin) {
+  const eb = $('exBtn'); const db = mk('button', '', 'داشبورد');
+  const dash = mk('div', 'ex'); dash.hidden = true; document.body.append(dash); let dt = 0;
+  const draw = () => {
+    dash.replaceChildren(); const n = students.size, now = Date.now();
+    const es = !exam ? 'ندارد' : now < exam.start ? 'زمان‌بندی‌شده' : now < exam.start + exam.dur ? 'در حال برگزاری' : 'تمام شد';
+    const sc = mk('div', 'sc'); [['آنلاین', n], ['آزمون', es], ['فایل‌ها', files.length]].forEach(([t, v]) => { const d = mk('div'); d.append(mk('b', '', String(v)), mk('small', '', t)); sc.append(d); });
+    dash.append(mk('h2', '', 'داشبورد مدیر'), sc, mk('h3', '', 'شرکت‌کنندگان'));
+    if (!n) dash.append(mk('small', '', 'هنوز کسی وصل نشده است.'));
+    students.forEach((x, id) => { const r = mk('div', 'qb'); r.append(mk('b', '', x.name + (x.hand ? ' ✋' : '')));
+      const bar = mk('div'); bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap';
+      [['mute', 'بستن صدا'], ['kick', 'اخراج']].forEach(([c, l]) => { const b = mk('button', '', l); b.onclick = () => (c !== 'kick' || confirm('اخراج شود؟')) && command(id, c); bar.append(b); });
+      r.append(bar); dash.append(r); });
+    const c = mk('button', '', 'بستن'); c.onclick = () => { dash.hidden = true; clearInterval(dt); }; dash.append(c);
+  };
+  db.onclick = () => { dash.hidden = !dash.hidden; clearInterval(dt); if (!dash.hidden) { draw(); dt = setInterval(draw, 3000); } };
+  tools.append(db, eb, fb);
+} else tools.append(fb);
+
+/* ---- lobby per role ---- */
+{
+  const L = id => $(id).parentElement;
+  $('scan').hidden = !isAdmin;
+  if (isAdmin) L('pwd').hidden = true;
+  else {
+    L('lic').hidden = L('list').hidden = L('name').hidden = true;
+    post('/api/class/info', { classId }).then(r => {
+      if (r.expired) { $('join').disabled = true; status('لایسنس تمام شده است.'); alert('لایسنس تمام شده است.'); }
+      else if (r.open) { classOpen = true; L('name').hidden = false; L('pwd').hidden = true; }
+    });
+  }
+  $('csv').onchange = async e => { const f = e.target.files[0]; if (f) $('list').value = await f.text(); };
+}
+
+/* ---- اسکن QR لایسنس ---- */
+$('scan').onclick = async () => {
+  if (!window.jsQR) return alert('کتابخانه اسکن بارگذاری نشد. اینترنت را بررسی کنید.');
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { return alert('اجازه دوربین داده نشد.'); }
+  const ov = document.createElement('div'); ov.className = 'ex';
+  const v = document.createElement('video'); v.playsInline = true; v.muted = true; v.srcObject = stream; v.style.cssText = 'width:100%;border-radius:20px';
+  const t = document.createElement('p'); t.textContent = 'QR لایسنس را جلوی دوربین بگیرید';
+  const x = document.createElement('button'); x.textContent = 'بستن';
+  ov.append(t, v, x); document.body.append(ov); await v.play();
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  let live = true; const stop = () => { live = false; stream.getTracks().forEach(k => k.stop()); ov.remove(); };
+  x.onclick = stop;
+  (function loop() {
+    if (!live) return;
+    if (v.videoWidth) {
+      cv.width = v.videoWidth; cv.height = v.videoHeight; cx.drawImage(v, 0, 0);
+      const r = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height);
+      const m = r && r.data.toUpperCase().match(/[A-Z0-9]{4}(?:-[A-Z0-9]{4}){3}/);
+      if (m) { stop(); $('lic').value = m[0]; $('join').click(); return; }
+    }
+    requestAnimationFrame(loop);
+  })();
+};
 /* ---------- ورود ---------- */
 $('name').onkeydown = e => { if (e.key === 'Enter') $('join').click(); };
 $('join').onclick = async () => {
   if (!window.Peer) return alert('کتابخانه PeerJS بارگذاری نشد. اینترنت را بررسی کنید.');
   if (!navigator.mediaDevices || !crypto.subtle) return alert('سایت باید روی HTTPS باز شود.');
   myName = $('name').value.trim() || (isAdmin ? 'معلم' : '');
-  if (!myName) return alert('اسم خود را بنویسید.');
-  const lic = $('lic').value.trim();
-  if (!lic) return alert('کلید لایسنس را وارد کنید.');
+  if (!myName && (isAdmin || classOpen)) return alert('اسم خود را بنویسید.');
   $('join').disabled = true;
+  const E = { expired: 'لایسنس تمام شده است.', bad: 'لایسنس یا رمز درست نیست.', limit: 'تلاش زیاد؛ کمی بعد دوباره امتحان کنید.', taken: 'این کلاس با لایسنس دیگری ثبت شده است.', notstarted: 'کلاس هنوز شروع نشده است.' };
   if (isAdmin) {
-    if (!(await post('/api/license/check', { key: lic })).ok) { $('join').disabled = false; return alert('لایسنس معتبر نیست یا تمام شده است.'); }
+    const lic = $('lic').value.trim();
+    if (!lic) { $('join').disabled = false; return alert('کلید لایسنس را وارد کنید.'); }
+    const users = $('list').value.split(/
+/).map(l => l.split(/[	,;،]/).map(x => x.trim())).filter(c => c[0] && c[1] && !/^(رمز|password|pass)$/i.test(c[1])).map(c => ({ name: c[0], pass: c[1] }));
+    if (new Set(users.map(u => u.pass)).size !== users.length) { $('join').disabled = false; return alert('رمز بعضی دانش‌آموزان تکراری است.'); }
+    const r = await post('/api/class/register', { key: lic, classId, users, title });
+    if (!r.ok) { $('join').disabled = false; return alert(E[r.error] || 'اتصال به سرور لایسنس برقرار نشد.'); }
+    if (r.short) $('sLink').value = base + '?s=' + r.short;
   } else {
-    const r = await post('/api/login', { key: lic, user: $('usr').value.trim(), pass: $('pwd').value });
-    if (!r.token) { $('join').disabled = false; return alert(r.error === 'expired' ? 'لایسنس تمام شده است.' : r.error === 'limit' ? 'تلاش زیاد؛ کمی بعد دوباره امتحان کنید.' : 'نام کاربری، رمز یا لایسنس درست نیست.'); }
+    const r = await post('/api/class/join', { classId, pass: $('pwd').value });
+    if (!r.token) { $('join').disabled = false; return alert(E[r.error] || 'اتصال به سرور برقرار نشد.'); }
     authTok = r.token; myName = r.name || myName;
   }
-  licKey = lic;
   memory.set('name', myName);
   if (isAdmin) {
     try {
