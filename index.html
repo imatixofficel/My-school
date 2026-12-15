@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My School | تماس گروهی</title>
 <link rel="icon" href="logo.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#15171c">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -161,6 +161,25 @@ body:not(.dark) #splash small{color:#0a6cff}
 body:not(.dark) .orb i{border-top-color:#0047bd}
 body:not(.dark) .load{background:#0a3d941a}
 body:not(.dark) .load b{background:linear-gradient(90deg,#4db2ff,#0047bd)}
+
+/* ===== theme: blue panel (dark + morning) ===== */
+:root{--ac:#2f7bff;--ac2:#1559d6}
+body.dark,body{--bg:#15171c;--cd:#1f222a;--bd:#2c303b}
+body.dark{background:#15171c;color:#eef2fb}
+body:not(.dark){background:#eef3fb}
+h1{color:#5b9bff}
+.primary,body:not(.dark) .primary{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff}
+.card,.sheet{border-radius:24px}
+body.dark :is(.card,.sheet,#chat){background:var(--cd);border:1px solid var(--bd);box-shadow:0 10px 30px #0006}
+.tile{border-radius:22px;background:var(--cd);border:1px solid var(--bd)}
+#bar{left:12px;right:12px;bottom:10px;border-radius:26px;background:var(--cd);border:1px solid var(--bd);box-shadow:0 8px 30px #0007;backdrop-filter:blur(10px)}
+body:not(.dark) #bar{background:#fffffff2;border-color:#d8e4f7}
+#bar button{border-radius:18px;min-width:44px}
+#bar button:hover,button:hover{border-color:var(--ac)}
+input:focus{border-color:var(--ac);box-shadow:0 0 0 4px #2f7bff40}
+.tile.big{border-color:var(--ac)}
+@media(min-width:900px){#grid{padding-inline-end:340px}#chat{max-width:320px;top:10px;bottom:96px;height:auto}}
+@media(max-width:600px){#bar{gap:6px;padding:8px}#bar button{padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -186,6 +205,8 @@ body:not(.dark) .load b{background:linear-gradient(90deg,#4db2ff,#0047bd)}
       <div id="mine"></div>
     </div>
     <div id="enter" class="stack" hidden>
+      <label>کلید لایسنس<input id="lic" dir="ltr" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off"></label>
+      <div id="usrBox" class="stack"><label>نام کاربری<input id="usr" dir="ltr" autocomplete="username"></label><label>رمز اختصاصی<input id="pwd" type="password" autocomplete="current-password"></label></div>
       <label>اسم شما<input id="name" placeholder="نام و نام خانوادگی" maxlength="30"></label>
       <div id="links" class="stack" hidden>
         <label>لینک دانش‌آموزان<span class="link"><input id="sLink" readonly><button data-copy="sLink">کپی</button></span></label>
@@ -256,6 +277,10 @@ const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/>
 // اگر سرور TURN خودتان را دارید در این فهرست اضافه کنید:
 // { urls: 'turns:turn.example.com:443?transport=tcp', username: '...', credential: '...' }
 const MY_TURN = [];
+const API = 'https://myclaas.ugvvvv.workers.dev';
+let authTok = '', licKey = '';
+const post = (p, b) => fetch(API + p, { method: 'POST', body: JSON.stringify(b) }).then(r => r.json()).catch(() => ({}));
+async function verifyTok(t) { return !!(await post('/api/verify', { token: t, key: licKey })).ok; }
 const ICE = [
   { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
   { urls: 'stun:stun.cloudflare.com:3478' },
@@ -342,15 +367,49 @@ const waiting = new Map();       // تماس‌هایی که پیش از رسی�
 const status = t => $('status').textContent = t;
 const person = id => roster.find(p => p.id === id);
 
+
+/* ---- anti-spam (enforced on the admin side) ---- */
+const strikes = {}, hist = {};
+const BAD = ['کیر','کص','کون','جنده','جنde','حرومزاده','مادرجنده','گایید','کسکش','ننه','پفیوز','بیناموس','fuck','bitch'];
+const norm = t => t.toLowerCase().replace(/[\u200c\s._\-*]+/g, '').replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+function kickWhy(id, why) { const s = students.get(id); if (!s) return; try { s.conn.send({ t: 'bye', why }); } catch {} }
+function spam(id, text) {
+  const t = norm(String(text)), now = Date.now(), h = (hist[id] ||= []);
+  h.push({ now, t }); while (h.length && now - h[0].now > 8000) h.shift();
+  const bad = BAD.some(w => t.includes(norm(w)));
+  const flood = h.length > 5 || h.filter(x => x.t === t).length >= 3;
+  if (!bad && !flood) return false;
+  if (bad) kickWhy(id, 'به دلیل استفاده از الفاظ نامناسب از کلاس خارج شدید.');
+  else if ((strikes[id] = (strikes[id] || 0) + 1) >= 2) kickWhy(id, 'به دلیل ارسال پیام زیاد از کلاس خارج شدید.');
+  else s_warn(id);
+  return true;
+}
+function s_warn(id) { try { students.get(id)?.conn.send({ t: 'warn', why: 'پیام‌ها را کمتر و آرام‌تر بفرستید.' }); } catch {} }
+/* ---- student: loud-mic monitor ---- */
+function watchLoud(stream) {
+  if (isAdmin) return;
+  try {
+    const ac = new AudioContext(), an = ac.createAnalyser(), buf = new Uint8Array(an.fftSize);
+    ac.createMediaStreamSource(stream).connect(an);
+    let since = 0;
+    setInterval(() => {
+      an.getByteTimeDomainData(buf);
+      let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128));
+      if (m > 120) { since ||= Date.now(); if (Date.now() - since > 5000) { since = 0; stream.getAudioTracks().forEach(t => t.enabled = false); status('صدای شما بیش‌ازحد بلند بود؛ میکروفون بسته شد'); hub?.open && hub.send({ t: 'loud' }); } } else since = 0;
+    }, 250);
+  } catch {}
+}
+if (!isAdmin) addEventListener('DOMContentLoaded', () => { $('cam') && ($('cam').hidden = true); });
 async function getMedia() {
   const tracks = [];
   for (const kind of ['audio', 'video']) {
+    if (kind === 'video' && !isAdmin) { tracks.push(placeholder(kind)); continue; }
     try {
       const s = await navigator.mediaDevices.getUserMedia({ [kind]: kind === 'video' ? { width: 640, height: 480 } : true });
       tracks.push(s.getTracks()[0]);
     } catch (e) { tracks.push(placeholder(kind)); }
   }
-  return new MediaStream(tracks);
+  const out = new MediaStream(tracks); watchLoud(out); return out;
 }
 function placeholder(kind) {
   if (kind === 'audio') return new AudioContext().createMediaStreamDestination().stream.getTracks()[0];
@@ -451,6 +510,7 @@ function accept(conn) {
     const id = conn.peer;
     if (d.t === 'hello' && !students.has(id)) {
       if (rules.classLock) { conn.send({ t: 'bye', why: 'ورود به کلاس قفل است.' }); return; }
+      if (!(await verifyTok(d.tok))) { conn.send({ t: 'bye', why: 'لایسنس یا رمز شما معتبر نیست.' }); return; }
       const sig = await crypto.subtle.sign(SIGN, signKey, bytes(String(d.nonce) + id));
       conn.send({ t: 'auth', pub: b64(pubRaw), sig: b64(sig) });
       const device = String(d.uid || id).slice(0, 40);
@@ -467,6 +527,8 @@ function accept(conn) {
     if (d.t === 'vote' && poll?.open && d.poll === poll.id && Number.isInteger(d.i) && d.i >= 0 && d.i < poll.options.length && !poll.votes.has(s.uid)) {
       poll.votes.set(s.uid, d.i); publish();
     }
+    if (d.t === 'msg' && spam(id, d.text)) return;
+    if (d.t === 'loud' && (strikes[id] = (strikes[id] || 0) + 1) >= 3) return kickWhy(id, 'به دلیل صدای بیش‌ازحد بلند از کلاس خارج شدید.');
     if (d.t === 'msg' || d.t === 'like') relay(id, d);
   });
   conn.on('close', () => { if (students.get(conn.peer)?.conn === conn) { students.delete(conn.peer); publish(); } });
@@ -532,10 +594,11 @@ function connectHub() {
   const nonce = b64(crypto.getRandomValues(new Uint8Array(16)));
   let trusted = false, queue = Promise.resolve();
   const timeout = setTimeout(() => { if (hub === conn && !trusted) retry(); }, 8000);
-  conn.on('open', () => conn.send({ t: 'hello', name: myName, uid, nonce }));
+  conn.on('open', () => conn.send({ t: 'hello', name: myName, uid, nonce, tok: authTok }));
   const handle = async d => {
     if (hub !== conn || ended) return;
     if (d.t === 'bye') return finish(d.why);
+    if (d.t === 'warn') return status(d.why);
     if (d.t === 'auth') {
       const pub = unb64(d.pub);
       const key = await crypto.subtle.importKey('raw', pub, ALG, false, ['verify']);
@@ -580,7 +643,17 @@ $('join').onclick = async () => {
   if (!navigator.mediaDevices || !crypto.subtle) return alert('سایت باید روی HTTPS باز شود.');
   myName = $('name').value.trim() || (isAdmin ? 'معلم' : '');
   if (!myName) return alert('اسم خود را بنویسید.');
+  const lic = $('lic').value.trim();
+  if (!lic) return alert('کلید لایسنس را وارد کنید.');
   $('join').disabled = true;
+  if (isAdmin) {
+    if (!(await post('/api/license/check', { key: lic })).ok) { $('join').disabled = false; return alert('لایسنس معتبر نیست یا تمام شده است.'); }
+  } else {
+    const r = await post('/api/login', { key: lic, user: $('usr').value.trim(), pass: $('pwd').value });
+    if (!r.token) { $('join').disabled = false; return alert(r.error === 'expired' ? 'لایسنس تمام شده است.' : r.error === 'limit' ? 'تلاش زیاد؛ کمی بعد دوباره امتحان کنید.' : 'نام کاربری، رمز یا لایسنس درست نیست.'); }
+    authTok = r.token; myName = r.name || myName;
+  }
+  licKey = lic;
   memory.set('name', myName);
   if (isAdmin) {
     try {
@@ -832,7 +905,7 @@ $('flip').onclick = async () => {
   const next = facing === 'user' ? 'environment' : 'user';
   const old = camTrack, wasOn = old.enabled;
   old.stop();
-  const open = mode => navigator.mediaDevices.getUserMedia({ video: { facingMode: mode } });
+  const open = mode => isAdmin ? navigator.mediaDevices.getUserMedia({ video: { facingMode: mode } }) : Promise.reject(new Error('no-cam'));
   try {
     let s;
     try { s = await open({ exact: next }); facing = next; }
